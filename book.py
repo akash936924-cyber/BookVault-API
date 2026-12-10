@@ -8,48 +8,118 @@
 
 
 
+# from fastapi import FastAPI
+
+# app = FastAPI()
+
+# # Multiple books ka data store kar rahe hain
+# BOOKS = [
+#     {
+#         "title": "Title One",
+#         "author": "Author one",
+#         "category": "math"
+#     },
+#     {
+#         "title": "Title Two",
+#         "author": "Author two",
+#         "category": "science"
+#     },
+#     {
+#         "title": "Title Three",
+#         "author": "Author three",
+#         "category": "science"
+#     },
+#     {
+#         "title": "Title Four",
+#         "author": "Author one",
+#         "category": "math"
+#     },
+#     {
+#         "title": "Title Five",
+#         "author": "Author one",
+#         "category": "history"
+#     },
+#     {
+#         "title": "Title Six",
+#         "author": "Author three",
+#         "category": "math"
+#     }
+# ]
+
+
+# # # GET endpoint create kar rahe hain
+# # @app.get("/first-endpoint")
+# # def first_api():
+
+# #     # Saari books ka data return kar rahe hain
+# #     return BOOKS
+
+
+
+# Topic Name: Path Parameters in FastAPI
+
+# from fastapi import FastAPI
+
+# app = FastAPI()
+
+# Path parameter: book_id
+# @app.get("/books/{book_id}")
+# def get_book(book_id: int):
+
+#     return {
+#         "book_id": book_id,
+#         "message": "Book found successfully"
+#     }
+
+
+
+# http://127.0.0.1:8000/books/1
+
+# {
+#   "book_id": 1,
+#   "message": "Book found successfully"
+# }
+
+
+
+# http://127.0.0.1:8000/books/5
+# {
+#   "book_id": 5,
+#   "message": "Book found successfully"
+# }
+
+
+# /students/101
+# {
+#     "student_id": 101,
+#     "message": "Student found"
+# }
+
+
+
+
+
+
+
+
+
+
 from fastapi import FastAPI
 
 app = FastAPI()
 
-# Multiple books ka data store kar rahe hain
 BOOKS = [
-    {
-        "title": "Title One",
-        "author": "Author one",
-        "category": "math"
-    },
-    {
-        "title": "Title Two",
-        "author": "Author two",
-        "category": "science"
-    },
-    {
-        "title": "Title Three",
-        "author": "Author three",
-        "category": "science"
-    },
-    {
-        "title": "Title Four",
-        "author": "Author one",
-        "category": "math"
-    },
-    {
-        "title": "Title Five",
-        "author": "Author one",
-        "category": "history"
-    },
-    {
-        "title": "Title Six",
-        "author": "Author three",
-        "category": "math"
-    }
+    {"title": "Book One", "category": "math"},
+    {"title": "Book Two", "category": "science"},
+    {"title": "Book Three", "category": "math"},
+    {"title": "Book Four", "category": "history"}
 ]
 
 
-# GET endpoint create kar rahe hain
-@app.get("/first-endpoint")
-def first_api():
-
-    # Saari books ka data return kar rahe hain
-    return BOOKS
+# Query Parameter: category
+@app.get("/books/")
+def get_books(category: str):
+    return [
+        book for book in BOOKS
+        if book["category"] == category
+    ]
