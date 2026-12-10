@@ -166,13 +166,51 @@
 
 
 
+# from fastapi import FastAPI
+# from pydantic import BaseModel
+
+# app = FastAPI()
+
+
+# # Customer ke order ka structure
+# class FoodOrder(BaseModel):
+#     customer_name: str
+#     food_name: str
+#     quantity: int
+#     address: str
+
+
+# # POST API - Naya order place karna
+# @app.post("/orders/")
+# def create_order(order: FoodOrder):
+
+#     return {
+#         "message": "Your order has been placed successfully!",
+#         "order_details": order,
+#         "status": "Preparing"
+#     }
+
+
+
+
+
+
+
+# Maan lo customer ne food order kiya tha:
+# - Food: Paneer Butter Masala
+# - Quantity: 2
+# - Address: Ghaziabad
+# Ab customer apna address change karke Noida karna chahta hai.
+
+# Is situation mein hum PUT API use karenge.
+# update krne ke lie use kiya jata hai 
 from fastapi import FastAPI
 from pydantic import BaseModel
 
 app = FastAPI()
 
 
-# Customer ke order ka structure
+# Order ka structure
 class FoodOrder(BaseModel):
     customer_name: str
     food_name: str
@@ -180,12 +218,12 @@ class FoodOrder(BaseModel):
     address: str
 
 
-# POST API - Naya order place karna
-@app.post("/orders/")
-def create_order(order: FoodOrder):
+# PUT API - Existing order update karna
+@app.put("/orders/{order_id}")
+def update_order(order_id: int, order: FoodOrder):
 
     return {
-        "message": "Your order has been placed successfully!",
-        "order_details": order,
-        "status": "Preparing"
+        "message": "Order updated successfully!",
+        "order_id": order_id,
+        "updated_order": order
     }
