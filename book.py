@@ -204,26 +204,56 @@
 
 # Is situation mein hum PUT API use karenge.
 # update krne ke lie use kiya jata hai 
+# from fastapi import FastAPI
+# from pydantic import BaseModel
+
+# app = FastAPI()
+
+
+# # Order ka structure
+# class FoodOrder(BaseModel):
+#     customer_name: str
+#     food_name: str
+#     quantity: int
+#     address: str
+
+
+# # PUT API - Existing order update karna
+# @app.put("/orders/{order_id}")
+# def update_order(order_id: int, order: FoodOrder):
+
+#     return {
+#         "message": "Order updated successfully!",
+#         "order_id": order_id,
+#         "updated_order": order
+#     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# delete dtaa ke liye use kia jata hai
 from fastapi import FastAPI
-from pydantic import BaseModel
 
 app = FastAPI()
 
 
-# Order ka structure
-class FoodOrder(BaseModel):
-    customer_name: str
-    food_name: str
-    quantity: int
-    address: str
-
-
-# PUT API - Existing order update karna
-@app.put("/orders/{order_id}")
-def update_order(order_id: int, order: FoodOrder):
+# DELETE API - Existing order delete karna
+@app.delete("/orders/{order_id}")
+def delete_order(order_id: int):
 
     return {
-        "message": "Order updated successfully!",
-        "order_id": order_id,
-        "updated_order": order
+        "message": "Order deleted successfully!",
+        "deleted_order_id": order_id
     }
