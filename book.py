@@ -104,22 +104,88 @@
 
 
 
+# from fastapi import FastAPI
+
+# app = FastAPI()
+
+# BOOKS = [
+#     {"title": "Book One", "category": "math"},
+#     {"title": "Book Two", "category": "science"},
+#     {"title": "Book Three", "category": "math"},
+#     {"title": "Book Four", "category": "history"}
+# ]
+
+
+# # Query Parameter: category
+# @app.get("/books/")
+# def get_books(category: str):
+#     return [
+#         book for book in BOOKS
+#         if book["category"] == category
+#     ]
+
+
+
+
+
+
+
+
+
+
+
+
+# 1. POST Request kya hoti hai?
+# POST request ka use server par naya data create/add karne ke liye hota hai.
+
+# from fastapi import FastAPI
+# from pydantic import BaseModel
+
+# app = FastAPI()
+
+# # Book ka data structure define karna
+# class Book(BaseModel):
+#     title: str
+#     author: str
+#     category: str
+
+
+# # POST endpoint
+# @app.post("/books/")
+# def create_book(book: Book):
+
+#     return {
+#         "message": "Book created successfully",
+#         "book": book
+#     }
+
+
+
+
+
+
+
+
 from fastapi import FastAPI
+from pydantic import BaseModel
 
 app = FastAPI()
 
-BOOKS = [
-    {"title": "Book One", "category": "math"},
-    {"title": "Book Two", "category": "science"},
-    {"title": "Book Three", "category": "math"},
-    {"title": "Book Four", "category": "history"}
-]
+
+# Customer ke order ka structure
+class FoodOrder(BaseModel):
+    customer_name: str
+    food_name: str
+    quantity: int
+    address: str
 
 
-# Query Parameter: category
-@app.get("/books/")
-def get_books(category: str):
-    return [
-        book for book in BOOKS
-        if book["category"] == category
-    ]
+# POST API - Naya order place karna
+@app.post("/orders/")
+def create_order(order: FoodOrder):
+
+    return {
+        "message": "Your order has been placed successfully!",
+        "order_details": order,
+        "status": "Preparing"
+    }
