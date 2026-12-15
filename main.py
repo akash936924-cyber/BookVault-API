@@ -36,3 +36,4 @@ def test_api():
     return {
         "message": "API is working perfectly!"
     }
+

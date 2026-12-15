@@ -40,15 +40,31 @@
 #     complete = Column(Boolean)
 
 
-from fastapi import FastAPI
-import models
-from database import engine
 
-app = FastAPI()
+# Database se Base import kar rahe hain
+from database import Base
 
-# Create database tables
-models.Base.metadata.create_all(bind=engine)
+# SQLAlchemy column data types
+from sqlalchemy import Column, Integer, String, Boolean
 
-@app.get("/")
-def home():
-    return {"message": "BookVault API is running!"}
+
+# Todos database model
+class Todos(Base):
+
+    # PostgreSQL table name
+    __tablename__ = "todos"
+
+    # Unique ID
+    id = Column(Integer, primary_key=True, index=True)
+
+    # Todo title
+    title = Column(String)
+
+    # Todo description
+    description = Column(String)
+
+    # Todo priority
+    priority = Column(Integer)
+
+    # Todo completion status
+    complete = Column(Boolean)
